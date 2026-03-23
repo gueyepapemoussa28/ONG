@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision — Organismes à but non lucratif</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f5f5f0;color:#1a1a1a;padding:1.5rem}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:20px;font-weight:600;margin-bottom:1.5rem;color:#1a1a1a}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{padding:7px 14px;border-radius:8px;border:0.5px solid #ccc;font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:#555;transition:all .15s}
+.tab.active{background:#dbeafe;color:#1d4ed8;border-color:transparent}
+.tab:hover:not(.active){background:#f0f0f0}
+.section{display:none}.section.visible{display:block}
+.card{background:#fff;border:0.5px solid #e0e0e0;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 8px;border-radius:8px;margin-bottom:8px}
+.badge-blue{background:#dbeafe;color:#1d4ed8}
+.badge-green{background:#dcfce7;color:#15803d}
+.badge-amber{background:#fef9c3;color:#a16207}
+.badge-red{background:#fee2e2;color:#b91c1c}
+h2{font-size:17px;font-weight:600;color:#1a1a1a;margin-bottom:.75rem}
+h3{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:.5rem}
+p,li{font-size:14px;line-height:1.65;color:#444}
+ul{padding-left:1.1rem;margin:.4rem 0}
+li{margin:.25rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin:.75rem 0}
+.metric{background:#f5f5f0;border-radius:8px;padding:.75rem}
+.metric-label{font-size:12px;font-weight:500;color:#888;margin-bottom:.4rem}
+.kv-table{width:100%;border-collapse:collapse;font-size:13px;margin:.5rem 0}
+.kv-table th{text-align:left;font-weight:600;padding:6px 10px;background:#f5f5f0;color:#1a1a1a;border-bottom:0.5px solid #e0e0e0}
+.kv-table td{padding:6px 10px;border-bottom:0.5px solid #e0e0e0;color:#444;vertical-align:top}
+.kv-table tr:last-child td{border-bottom:none}
+.highlight{background:#fef9c3;border-left:3px solid #a16207;padding:.6rem 1rem;margin:.75rem 0;font-size:13px;color:#1a1a1a}
+.qa-q{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:.5rem}
+.qa-a{font-size:14px;line-height:1.65;color:#444}
+details{margin:.5rem 0}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:#1d4ed8;padding:.5rem 0;list-style:none}
+summary::before{content:"▶ "}
+details[open] summary::before{content:"▼ "}
+details .inner{padding:.5rem 0 .5rem 1rem;border-left:2px solid #e0e0e0}
+.step{display:flex;gap:.75rem;margin:.5rem 0;align-items:flex-start}
+.step-num{min-width:22px;height:22px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px;flex-shrink:0}
+strong{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Organismes à but non lucratif — Droit OHADA · Master 2 CCA ESP</h1>
+<div class="tabs">
+  <div class="tab active" onclick="show('intro')">Vue d'ensemble</div>
+  <div class="tab" onclick="show('syndicats')">Syndicats</div>
+  <div class="tab" onclick="show('associations')">Associations</div>
+  <div class="tab" onclick="show('ong')">ONG</div>
+  <div class="tab" onclick="show('fondations')">Fondations</div>
+  <div class="tab" onclick="show('examen1')">Examen 1</div>
+  <div class="tab" onclick="show('examen2')">Examen 2</div>
+</div>
+
+<div id="intro" class="section visible">
+  <div class="card">
+    <span class="badge badge-blue">Introduction</span>
+    <h2>Organismes à but non lucratif — Droit OHADA</h2>
+    <p>Les personnes morales se divisent en groupements <strong>lucratifs</strong> (sociétés) et <strong>non lucratifs</strong>. Le critère clé : <em>ne pas partager les bénéfices entre membres</em>.</p>
+    <div class="grid2" style="margin-top:1rem">
+      <div class="metric"><div class="metric-label">SYNDICATS</div><p>Défense des intérêts professionnels. Liberté syndicale = droit constitutionnel.</p></div>
+      <div class="metric"><div class="metric-label">ASSOCIATIONS</div><p>But ≠ partage de bénéfices (art. 811 COCC). Grande variété d'objets.</p></div>
+      <div class="metric"><div class="metric-label">ONG</div><p>Financement privé. Appui au développement. Agrément spécifique.</p></div>
+      <div class="metric"><div class="metric-label">FONDATIONS</div><p>Affectation irrévocable de biens à une œuvre d'intérêt général.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <span class="badge badge-amber">Point clé distinction</span>
+    <h2>Association vs Société commerciale</h2>
+    <table class="kv-table">
+      <tr><th>Critère</th><th>Association</th><th>Société</th></tr>
+      <tr><td>But</td><td>Pas de partage de bénéfices</td><td>Partage de bénéfices / économies</td></tr>
+      <tr><td>Apport obligatoire</td><td>Non</td><td>Oui</td></tr>
+      <tr><td>Constitution</td><td>Simple déclaration</td><td>Formalités lourdes</td></tr>
+      <tr><td>Fiscalité</td><td>Principe d'exonération</td><td>Imposition commerciale</td></tr>
+    </table>
+    <div class="highlight">⚠ Une association PEUT réaliser des bénéfices, mais NE PEUT PAS les distribuer aux membres. Sinon → requalification en société créée de fait.</div>
+  </div>
+</div>
+
+<div id="syndicats" class="section">
+  <div class="card">
+    <span class="badge badge-blue">Chapitre 1</span>
+    <h2>Les syndicats professionnels</h2>
+    <p><strong>Définition :</strong> Regroupement de salariés ou d'employeurs pour la défense exclusive de leurs intérêts professionnels.</p>
+    <div class="highlight">Principe fondamental : la liberté syndicale = droit constitutionnel (droit de constituer, adhérer, se retirer librement)</div>
+  </div>
+  <div class="card">
+    <h2>Constitution</h2>
+    <details>
+      <summary>Conditions de fond</summary>
+      <div class="inner">
+        <p><strong>Dirigeants :</strong> nationalité sénégalaise, domicile au Sénégal, jouissance des droits civiques. Étrangers : 5 ans de résidence + réciprocité.</p>
+        <p style="margin-top:.4rem"><strong>Membres :</strong> activité professionnelle, âge minimum 16 ans, si mineur : pas d'opposition parentale.</p>
+        <p style="margin-top:.4rem"><strong>Objet :</strong> exclusivement défense des intérêts professionnels.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Procédure de constitution (forme)</summary>
+      <div class="inner">
+        <div class="step"><div class="step-num">1</div><p>Dossier en <strong>3 exemplaires</strong> : statuts + liste des dirigeants</p></div>
+        <div class="step"><div class="step-num">2</div><p>Dépôt auprès de l'<strong>Inspecteur du travail</strong></p></div>
+        <div class="step"><div class="step-num">3</div><p>Transmission au <strong>Procureur de la République</strong> et au <strong>Ministre de l'Intérieur</strong></p></div>
+        <div class="step"><div class="step-num">4</div><p>Contrôle de légalité par le Procureur (délai : 1 mois)</p></div>
+        <div class="step"><div class="step-num">5</div><p>Décision : <strong>récépissé</strong> (= personnalité juridique) ou refus</p></div>
+      </div>
+    </details>
+  </div>
+  <div class="card">
+    <h2>Fonctions principales</h2>
+    <table class="kv-table">
+      <tr><th>Fonction</th><th>Contenu</th></tr>
+      <tr><td>Représentation</td><td>Au niveau national, international, entreprise</td></tr>
+      <tr><td>Défense</td><td>Judiciaire des intérêts collectifs</td></tr>
+      <tr><td>Œuvres sociales</td><td>Création et gestion d'œuvres professionnelles</td></tr>
+    </table>
+    <p style="margin-top:.75rem"><strong>Unions :</strong> Fédération (même profession) / Confédération (plusieurs professions — forme la plus achevée)</p>
+  </div>
+  <div class="card">
+    <h2>Dissolution</h2>
+    <table class="kv-table">
+      <tr><th>Type</th><th>Modalités</th></tr>
+      <tr><td>Volontaire</td><td>Prévue par statuts ou décision AG (majorité particulière)</td></tr>
+      <tr><td>Judiciaire</td><td>TGI à la demande du Procureur ou des membres</td></tr>
+    </table>
+    <div class="highlight">⚠ Règle impérative : les biens ne peuvent JAMAIS être distribués aux membres.</div>
+  </div>
+</div>
+
+<div id="associations" class="section">
+  <div class="card">
+    <span class="badge badge-green">Chapitre 2</span>
+    <h2>Les associations (art. 811 COCC)</h2>
+    <p>But déterminé autre que le partage de bénéfices. Activités : philanthropiques, culturelles, artistiques, sportives, politiques.</p>
+  </div>
+  <div class="card">
+    <h2>Constitution — Conditions de fond (art. 47 COCC)</h2>
+    <table class="kv-table">
+      <tr><th>Condition</th><th>Détail</th></tr>
+      <tr><td>Consentement</td><td>Rencontre de volontés (personnes physiques ou morales). Vice = nullité relative</td></tr>
+      <tr><td>Capacité</td><td>Principe : mineurs et incapables exclus (sauf exceptions). Incapacité = nullité relative</td></tr>
+      <tr><td>Objet certain</td><td>Mise en commun permanente de connaissances, activités, moyens</td></tr>
+      <tr><td>Cause licite</td><td>Non prohibée par la loi, conforme aux bonnes mœurs et à l'ordre public</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Formalités de constitution (art. 812 COCC)</h2>
+    <div class="step"><div class="step-num">1</div><div><strong>Rédaction des statuts</strong> (acte sous seing privé) : nom, objet, siège, conditions AG/CA, identité des fondateurs</div></div>
+    <div class="step"><div class="step-num">2</div><div><strong>Déclaration préalable</strong> : dépôt de 2 exemplaires au Ministère de l'Intérieur → récépissé</div></div>
+    <div class="step"><div class="step-num">3</div><div><strong>Enregistrement</strong> : le Ministre peut refuser si objet illicite (refus motivé, recours possible à la Cour suprême)</div></div>
+    <div class="highlight">L'enregistrement confère la personnalité morale (PM). Le récépissé = existence juridique.</div>
+  </div>
+  <div class="card">
+    <h2>Organes</h2>
+    <table class="kv-table">
+      <tr><th>Organe</th><th>Rôle</th></tr>
+      <tr><td>Conseil d'administration (CA)</td><td>Administration et gestion, admission/exclusion membres, actes importants. Ne peut pas modifier les statuts.</td></tr>
+      <tr><td>Bureau (Pdt + Secrétaire + Trésorier)</td><td>Président dirige et représente. Actes de disposition → autorisation requise.</td></tr>
+      <tr><td>AG ordinaire</td><td>Approbation gestion/comptes, nomination/révocation dirigeants</td></tr>
+      <tr><td>AG extraordinaire</td><td>Modification des statuts uniquement</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Régimes spéciaux</h2>
+    <details>
+      <summary>Associations étrangères</summary>
+      <div class="inner">
+        <p>Définition : siège à l'étranger OU CA majoritairement étranger OU ¼ des membres étrangers.</p>
+        <p style="margin-top:.4rem">→ Autorisation préalable obligatoire. Si autorisée : même capacité que les associations déclarées.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Reconnaissance d'utilité publique</summary>
+      <div class="inner">
+        <p>Par décret (non automatique). Conditions : association déclarée depuis au moins <strong>2 ans</strong> + demande formelle signée par le président désigné par l'AG.</p>
+        <p style="margin-top:.4rem">Avantages : subventions publiques + dons et legs autorisés.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Associations de consommateurs</summary>
+      <div class="inner">
+        <p>Agrément de 5 ans. Action en justice : uniquement par <strong>intervention volontaire</strong> (art. 195-196 CPC) — nécessite une demande initiale d'un consommateur. Principe : nul ne plaide par procureur.</p>
+        <p style="margin-top:.4rem">Projet UEMOA (art. 115) : devrait élargir les droits.</p>
+      </div>
+    </details>
+  </div>
+  <div class="card">
+    <h2>Responsabilité</h2>
+    <table class="kv-table">
+      <tr><th>Envers</th><th>Nature</th></tr>
+      <tr><td>Sociétaires</td><td>Responsabilité contractuelle. Obligation de sécurité (activités à risques).</td></tr>
+      <tr><td>Tiers</td><td>Fait des dirigeants et préposés (salariés ou bénévoles). Fait d'un simple membre : pas de responsabilité directe (sauf responsabilité du fait d'autrui).</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Dissolution</h2>
+    <table class="kv-table">
+      <tr><th>Mode</th><th>Conditions</th></tr>
+      <tr><td>Volontaire</td><td>Décision unanime ou selon statuts</td></tr>
+      <tr><td>Judiciaire (TGI)</td><td>Nullité du contrat, mésentente, méconnaissance grave des obligations (art. 814 COCC)</td></tr>
+      <tr><td>Administrative</td><td>Par le pouvoir exécutif, uniquement dans les cas prévus par la loi (art. 821 COCC)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="ong" class="section">
+  <div class="card">
+    <span class="badge badge-amber">Chapitre 3</span>
+    <h2>Les ONG</h2>
+    <p>Organismes à but non lucratif, de financement essentiellement privé, intervenant en appui à la politique nationale de développement. Apparues au XIXe siècle.</p>
+    <p style="margin-top:.5rem"><em>Exemples célèbres : Croix-Rouge, Terre des hommes, Secours catholique, Secours populaire</em></p>
+  </div>
+  <div class="card">
+    <h2>Procédure d'agrément</h2>
+    <table class="kv-table">
+      <tr><th>Qui peut demander</th><th>Condition</th></tr>
+      <tr><td>Associations nationales</td><td>Déclarées depuis au moins 2 ans</td></tr>
+      <tr><td>Associations étrangères</td><td>2 ans d'exercice au Sénégal après autorisation</td></tr>
+      <tr><td>ONG étrangères</td><td>2 ans d'expérience dans pays d'origine ou autres pays</td></tr>
+    </table>
+    <details>
+      <summary>Étapes de la procédure</summary>
+      <div class="inner">
+        <div class="step"><div class="step-num">1</div><p>Demande au Ministre de l'Intérieur + dépôt auprès du préfet → récépissé</p></div>
+        <div class="step"><div class="step-num">2</div><p>Dossier complet en <strong>10 exemplaires</strong> (dépôt gratuit)</p></div>
+        <div class="step"><div class="step-num">3</div><p>Examen par la <strong>Commission interministérielle consultative</strong> (délai : 2 mois)</p></div>
+        <div class="step"><div class="step-num">4</div><p>Décision : <strong>arrêté ministériel</strong>. En cas de refus : nouvelle demande après 24 mois</p></div>
+      </div>
+    </details>
+  </div>
+  <div class="card">
+    <h2>Avantages (régime particulier)</h2>
+    <table class="kv-table">
+      <tr><th>Domaine</th><th>Avantage</th></tr>
+      <tr><td>Fiscalité</td><td>Exonération droits et taxes sur matériaux, matériels, équipements importés ou acquis localement — <strong>sauf carburants et lubrifiants</strong></td></tr>
+      <tr><td>Véhicules</td><td>Admission temporaire des véhicules utilitaires</td></tr>
+      <tr><td>Immigration</td><td>Facilitation des formalités pour agents non sénégalais et leurs familles</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Obligations et sanctions</h2>
+    <p><strong>Obligations :</strong> programme d'investissement max 2 ans, favoriser emploi local, suivi ministériel.</p>
+    <table class="kv-table" style="margin-top:.75rem">
+      <tr><th>Sanction</th><th>Motif</th></tr>
+      <tr><td>Avertissement/Suspension</td><td>Motifs justifiés (hors cas de retrait)</td></tr>
+      <tr><td>Retrait d'agrément</td><td>Irrégularités graves, activités ≠ statuts, discrimination. Procédure : mise en demeure + 1 mois pour observations</td></tr>
+      <tr><td>Sanctions fiscales/douanières</td><td>Détournement de matériels exonérés</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="fondations" class="section">
+  <div class="card">
+    <span class="badge badge-red">Chapitre 4</span>
+    <h2>Les fondations</h2>
+    <p>Personne morale de droit privé à but non lucratif créée par un ou plusieurs donateurs pour accomplir une œuvre d'intérêt général. Appartiennent à l'économie sociale.</p>
+    <div class="highlight">Synthèse : une fondation = argent privé mis au service d'une cause publique. Une association = regroupement de personnes autour d'un objectif commun.</div>
+  </div>
+  <div class="card">
+    <h2>Fondation vs Association</h2>
+    <table class="kv-table">
+      <tr><th>Critère</th><th>Association</th><th>Fondation</th></tr>
+      <tr><td>Origine</td><td>Regroupement de personnes</td><td>Affectation irrévocable de biens</td></tr>
+      <tr><td>Finalité</td><td>Peut défendre intérêts d'un groupe</td><td>Exclusivement intérêt général (tutelle de l'État)</td></tr>
+      <tr><td>Pérennité</td><td>Disparaît avec ses membres</td><td>Peut survivre aux fondateurs</td></tr>
+      <tr><td>Gouvernance</td><td>AG démocratique (1 membre = 1 voix)</td><td>Conseil d'administration</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="examen1" class="section">
+  <div class="card">
+    <span class="badge badge-blue">Examen 1 — Rattrapage (1h30)</span>
+    <h2>Questions de cours — Réponses complètes</h2>
+  </div>
+  <div class="card">
+    <div class="qa-q">1. La reconnaissance d'utilité publique d'une association est-elle automatique ?</div>
+    <div class="qa-a">
+      <p><strong>Non</strong>, elle n'est ni automatique ni obligatoire. C'est l'Administration qui apprécie librement et décide de déclarer une association d'utilité publique, <strong>par décret</strong>.</p>
+      <p style="margin-top:.5rem"><strong>Conditions cumulatives :</strong></p>
+      <ul>
+        <li>L'association doit être conformément déclarée et autorisée</li>
+        <li>Elle doit fonctionner depuis au moins <strong>2 ans</strong></li>
+        <li>Elle doit en faire la demande formelle (signée par le président désigné par l'AG)</li>
+      </ul>
+      <p style="margin-top:.5rem"><strong>Avantages obtenus :</strong> droit aux subventions publiques + capacité à recevoir des dons et legs.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">2. L'association est-elle civilement responsable des agissements de ses membres ?</div>
+    <div class="qa-a">
+      <p><strong>Oui, mais sous conditions.</strong> La responsabilité de l'association peut être engagée sur le fondement de la <strong>responsabilité du commettant vis-à-vis des préposés</strong>.</p>
+      <p style="margin-top:.5rem">Ainsi, si un dirigeant cause un dommage à un tiers, ce tiers peut engager la responsabilité de l'association (plus solvable que le dirigeant seul).</p>
+      <p style="margin-top:.5rem">⚠ Pour un <strong>simple membre</strong> (non dirigeant) : pas de responsabilité directe de l'association, sauf règles de la responsabilité du fait d'autrui.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">3. Expliquez l'importance pratique des ONG</div>
+    <div class="qa-a">
+      <p>Les ONG jouent un rôle crucial dans plusieurs domaines :</p>
+      <ul>
+        <li><strong>Appui au développement :</strong> elles soutiennent les politiques nationales de développement avec des financements privés</li>
+        <li><strong>Domaines d'action variés :</strong> aide humanitaire d'urgence, échanges scientifiques, questions religieuses et sociales, protection des droits</li>
+        <li><strong>Emploi local :</strong> obligation de favoriser le recrutement et la formation des ressources locales (perspective de relève)</li>
+        <li><strong>Avantages fiscaux :</strong> exonérations permettant d'affecter plus de ressources aux missions</li>
+        <li><strong>Coordination :</strong> peuvent s'associer et être reconnues par l'État comme interlocuteurs officiels</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">4. Quelles sont les formalités de création d'une ONG ?</div>
+    <div class="qa-a">
+      <div class="step"><div class="step-num">1</div><div>Être une association régulièrement déclarée depuis au moins <strong>2 ans</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div>Adresser une demande au <strong>Ministre de l'Intérieur</strong> + dépôt auprès du préfet territorialement compétent (→ récépissé)</div></div>
+      <div class="step"><div class="step-num">3</div><div>Déposer un dossier en <strong>10 exemplaires</strong> comprenant : statuts, récépissé de déclaration, liste des dirigeants, attestation du représentant au Sénégal, mémorandum de présentation, tableau des réalisations, programme indicatif avec sources de financement, attestations de financement</div></div>
+      <div class="step"><div class="step-num">4</div><div>Examen par la <strong>Commission interministérielle consultative</strong> (délai 2 mois) composée des représentants des Ministères de l'Intérieur, des Finances, des Affaires Étrangères, de la Famille et des associations d'ONG</div></div>
+      <div class="step"><div class="step-num">5</div><div>Décision par <strong>arrêté ministériel</strong>. Si refus : nouvelle demande possible après 24 mois</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">5. Les organismes à but non lucratif peuvent-ils rechercher des bénéfices dans le cadre de leurs activités ?</div>
+    <div class="qa-a">
+      <p><strong>Oui</strong>, ils peuvent réaliser des bénéfices, mais sous une condition essentielle : <strong>ces bénéfices ne doivent jamais être distribués entre les membres</strong>.</p>
+      <p style="margin-top:.5rem">Le critère de l'organisme à but non lucratif n'est pas l'absence totale de profit, mais bien l'absence de <em>partage</em> de ce profit. Les bénéfices réalisés doivent être réaffectés à la réalisation de l'objet social.</p>
+      <p style="margin-top:.5rem">⚠ Si des bénéfices sont distribués, l'organisme risque une <strong>requalification en société créée de fait</strong>, avec toutes les conséquences juridiques et fiscales que cela implique.</p>
+    </div>
+  </div>
+</div>
+
+<div id="examen2" class="section">
+  <div class="card">
+    <span class="badge badge-green">Examen 2 — Master 2 CCA</span>
+    <h2>Questions de cours — Réponses complètes</h2>
+    <p style="font-size:13px;color:#888">NB : La forme est notée. Répondez directement aux questions.</p>
+  </div>
+  <div class="card">
+    <div class="qa-q">1. Quel est l'intérêt de la distinction entre l'association et la société commerciale ?</div>
+    <div class="qa-a">
+      <p>La distinction repose sur le <strong>critère du partage des bénéfices</strong> (art. 811 COCC et art. 4 AUSC/GIE) :</p>
+      <ul>
+        <li>L'association a un but autre que le partage de bénéfices</li>
+        <li>La société vise le partage de bénéfices ou d'économies</li>
+      </ul>
+      <p style="margin-top:.5rem"><strong>Intérêts pratiques :</strong></p>
+      <ul>
+        <li><strong>Constitution :</strong> l'association est moins formaliste (pas d'apport obligatoire, simple déclaration vs capital social pour la société)</li>
+        <li><strong>Fiscalité :</strong> les associations sans but lucratif bénéficient d'un principe d'exonération des impôts commerciaux</li>
+        <li><strong>Choix de structure :</strong> si l'objectif est le partage → société ; si but désintéressé → association</li>
+        <li><strong>Responsabilité :</strong> régimes distincts vis-à-vis des membres et des tiers</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">2. Les associations peuvent-elles exercer une activité lucrative ?</div>
+    <div class="qa-a">
+      <p><strong>Oui</strong>, sous conditions. Une association peut exercer une activité lucrative si elle est <strong>prévue dans les statuts</strong>. Elle peut donc réaliser des bénéfices dans le cadre de ses activités.</p>
+      <p style="margin-top:.5rem">Cependant, la limite absolue est la suivante : <strong>les bénéfices ne peuvent jamais être partagés entre les membres</strong>. Ils doivent être réinvestis dans l'objet social.</p>
+      <p style="margin-top:.5rem">De même, un sociétaire peut être salarié de l'association si la tâche est réelle et détachable de sa qualité de membre.</p>
+      <div class="highlight">⚠ Si les bénéfices sont distribués → requalification en société créée de fait</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">3. Les ONG participent-elles aux programmes de développement des pays en voie de développement ? Si oui, comment ?</div>
+    <div class="qa-a">
+      <p><strong>Oui</strong>, les ONG participent activement aux programmes de développement, et ce de plusieurs façons :</p>
+      <ul>
+        <li><strong>Financement :</strong> elles apportent des ressources privées en complément des financements publics</li>
+        <li><strong>Exécution de projets :</strong> santé, éducation, eau, agriculture, droits de l'homme</li>
+        <li><strong>Renforcement des capacités locales :</strong> obligation légale de favoriser l'emploi et la formation des ressources locales</li>
+        <li><strong>Appui institutionnel :</strong> reconnues par l'État comme interlocuteurs officiels pour la mise en œuvre de sa politique de développement</li>
+        <li><strong>Coordination :</strong> elles peuvent se regrouper en structures de coordination pour optimiser leur impact</li>
+      </ul>
+      <p style="margin-top:.5rem">En contrepartie, elles bénéficient d'avantages fiscaux (exonérations) et de facilités d'immigration pour leurs agents étrangers.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">4. Association et syndicat, quels rapports ?</div>
+    <div class="qa-a">
+      <p><strong>I. Ce qui les distingue</strong></p>
+      <ul>
+        <li><strong>Objet :</strong> le syndicat défend exclusivement les intérêts professionnels de ses membres, tandis que l'association peut poursuivre des objectifs culturels, sportifs, sociaux, etc.</li>
+        <li><strong>Constitution :</strong> plus contraignante pour le syndicat (dossier en 3 ex., inspecteur du travail, Procureur, Ministre) que pour l'association (2 ex. au Ministère de l'Intérieur)</li>
+        <li><strong>Membres :</strong> le syndicat exige l'exercice d'une activité professionnelle ; l'association est plus ouverte</li>
+      </ul>
+      <p style="margin-top:.75rem"><strong>II. Ce qui les rapproche</strong></p>
+      <ul>
+        <li><strong>Représentativité :</strong> depuis la loi de 2021 sur les prix et la protection des consommateurs, les associations agréées peuvent représenter leurs membres devant une juridiction, comme les syndicats</li>
+        <li><strong>Avantages membres :</strong> les deux organismes proposent des facilités et avantages à leurs membres</li>
+        <li><strong>Personnalité juridique :</strong> les deux acquièrent la PM via un récépissé et peuvent ester en justice</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="qa-q">5. Les associations peuvent-elles ester en justice ?</div>
+    <div class="qa-a">
+      <p><strong>Oui</strong>, les associations peuvent bel et bien ester en justice. Une fois que l'association obtient son <strong>récépissé</strong>, elle acquiert une existence juridique (personnalité morale) qui lui confère la capacité d'ester en justice. Elle peut être :</p>
+      <ul>
+        <li><strong>Demandeur</strong> : lorsqu'un tiers porte atteinte à son objet social ou à sa réputation</li>
+        <li><strong>Défendeur</strong> : lorsqu'un tiers accuse l'association (ex. : rupture de contrat)</li>
+      </ul>
+      <p style="margin-top:.5rem"><strong>Cas particulier des associations de consommateurs :</strong> elles ne peuvent pas agir à la place d'un consommateur individuel (principe : nul ne plaide par procureur). Leur seule voie est l'<strong>intervention volontaire</strong> (art. 195-196 CPC), à condition qu'une demande initiale soit formée par un consommateur.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  const tabs={intro:0,syndicats:1,associations:2,ong:3,fondations:4,examen1:5,examen2:6};
+  document.querySelectorAll('.tab')[tabs[id]].classList.add('active');
+}
+</script>
+</body>
+</html>
